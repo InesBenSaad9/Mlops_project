@@ -86,6 +86,21 @@ def evaluate_model(model, data):
     _, X_test, _, y_test = data
     return ml.evaluate_model(model, X_test, y_test)
 
+@task(name="start-api")
+def start_api():
+    subprocess.Popen(
+        [
+            sys.executable,
+            "-m",
+            "uvicorn",
+            "app:app",
+            "--host",
+            "0.0.0.0",
+            "--port",
+            "8000",
+        ],
+        cwd=BASE_DIR,
+    )
 
 @flow(name="code")
 def code():
@@ -108,6 +123,10 @@ def evaluate():
     model = load_model()
     evaluate_model(model, data)
 
+@flow(name="api")
+def api():
+    start_api()
+
 
 @flow(name="all")
 def all():
@@ -127,6 +146,7 @@ FLOWS = {
     "train": train,
     "evaluate": evaluate,
     "code": code,
+    "api": api,
 }
 
 

@@ -1,3 +1,21 @@
-venv/
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+*.egg-info/
+
+# Virtual environment
+venv/
+.env
+
+# MLflow generated files
+mlruns/
+mlflow.db
+mlflow.db-journal
+
+# Generated model and evaluation files
+model.joblib
+evaluation.txt
+
+# IDE
+.idea/
+.vscode/
