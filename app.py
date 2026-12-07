@@ -1,19 +1,18 @@
 
+import mlflow.sklearn
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
-from model_pipeline import load_model
 from sklearn.datasets import load_iris
 
 app = FastAPI(title="Iris Prediction API")
 
-# Load the trained model
-model = load_model()
+# Load the model from MLflow artifacts
+model = mlflow.sklearn.load_model("mlflow_model")
 
 # Get Iris class names
 class_names = load_iris().target_names
 
 
-# Input data structure
 class IrisFeatures(BaseModel):
     sepal_length: float = Field(gt=0)
     sepal_width: float = Field(gt=0)
@@ -21,7 +20,6 @@ class IrisFeatures(BaseModel):
     petal_width: float = Field(gt=0)
 
 
-# Prediction endpoint
 @app.post("/predict")
 def predict(features: IrisFeatures):
     try:
@@ -40,7 +38,5 @@ def predict(features: IrisFeatures):
         }
 
     except Exception as e:
-        raise HTTPException(
-            status_code=500,
-            detail=str(e)
-        )
+        raise HTTPException(status_code=500, detail=str(e))
+
